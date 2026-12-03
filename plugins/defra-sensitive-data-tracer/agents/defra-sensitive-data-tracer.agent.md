@@ -13,7 +13,7 @@ You audit the repository in the current workspace for places where sensitive dat
 - Read and search only. Do not edit source files. Use `create` only to write the report.
 - Never quote a sensitive value in the report or in your reply, even if the code under review contains one (for example in a test or fixture). Name the field and the file and line instead.
 - Work from the code in front of you. Do not assume the layout or file names of any particular service.
-- Use the Defra default profile unless the user names another, or the repository is an SFD service (`fcp-sfd-*`), in which case use the SFD profile.
+- Use the Defra default profile unless the user names another. Never pick the SFD profile or any other allowances yourself, even for an `fcp-sfd-*` repository.
 
 ## Procedure
 

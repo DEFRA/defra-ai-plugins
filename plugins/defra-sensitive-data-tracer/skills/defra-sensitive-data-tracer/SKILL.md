@@ -25,7 +25,7 @@ A profile lists which identifiers are sensitive and the **allowances** a service
 
 ### Defra default (base)
 
-Sensitive: customer reference number (CRN), names, addresses, email addresses, phone numbers, National Insurance numbers, bank details, dates of birth, uploaded file names and file contents, and credentials (tokens, API keys, passwords, session ids, cookies).
+Sensitive: customer reference number (CRN), names, addresses, email addresses, phone numbers, National Insurance numbers, bank details, dates of birth, NHS numbers, IP addresses linked to a user account, uploaded file names and file contents, and credentials (tokens, API keys, passwords, session ids, cookies).
 
 Not sensitive on its own: the single business identifier (SBI) and opaque ids such as `fileId`, `uploadId` and `correlationId`. An SBI identifies a business and is not a credential. Report it only when it is logged together with sensitive personal data in the same record.
 
@@ -38,7 +38,7 @@ A CRN is not a secret, but it is a login identifier and becomes personal data on
 | Identifier | Sink | Form | Decision |
 | ---------- | ---- | ---- | -------- |
 | CRN | logs | `masked`: all but the last four characters replaced by `*` | Mask CRN in Application Logs, accepted 2026-07-24 |
-| CRN, file name, title | downstream:FDM | `allowed` | Agreed with the FDM service owner |
+| CRN, file name, title | downstream:FDM | `allowed` | FDM service owner agreement, recorded under Decision Records in Confluence (FLS1-132) |
 
 The SFD services log the SBI in full by design. It is not treated as sensitive, so it needs no row.
 
@@ -117,7 +117,7 @@ logger.info(`Case created for CRN ending ${last4(crn)}`)    // compliant under S
 Write the report as Markdown. Never include a sensitive value, a real-looking sample, or a quoted line of code that contains one. Refer to code by file path and line numbers. Do not list an SBI, or any identifier the active profile treats as not sensitive, as a finding on its own. Do not report a field the profile treats as not sensitive, such as an opaque id.
 
 - Give exact line numbers, never approximate ones.
-- Find the commit by reading `.git/HEAD`. If it holds a `ref:` line, read that ref file under `.git/`, or look it up in `.git/packed-refs`. Write the full SHA. Never write "not determined".
+- Find the commit by locating the git directory first. If `.git` is a directory, use it. If `.git` is a file (linked worktree or submodule), it holds `gitdir: <path>`, relative to the file's directory unless absolute. Read `HEAD` there. If it holds a `ref:` line, read that ref file in the git directory, or in the directory named by its `commondir` file, or look it up in `packed-refs` in the same places. Write the full SHA. Never write "not determined".
 - List every call site that matches a check, not a sample. If a pattern appears in many files, name each file and line.
 - Do not write counts or totals anywhere in the report. The Summary is one or two sentences.
 - "Accepted under profile" holds only items covered by an allowance that cites a decision. Anything without a cited decision is a finding.
