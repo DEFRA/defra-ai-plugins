@@ -1,6 +1,6 @@
 ---
 name: defra-sensitive-data-tracer
-description: "Traces sensitive data from where it enters a Defra Node.js service to every place it can leave (logs, error messages, upstream response bodies, metrics, tracing, queues, files). Use when: auditing any service for PII leaks, reviewing logging for personal data, checking redaction, preparing a data protection review."
+description: 'Traces sensitive data from where it enters a Defra Node.js service to every place it can leave (logs, error messages, upstream response bodies, metrics, tracing, queues, files). Use when: auditing any service for PII leaks, reviewing logging for personal data, checking redaction, preparing a data protection review.'
 ---
 
 # Defra Sensitive Data Tracer
@@ -35,10 +35,10 @@ A CRN is not a secret, but it is a login identifier and becomes personal data on
 
 ### SFD profile (extends default)
 
-| Identifier | Sink | Form | Decision |
-| ---------- | ---- | ---- | -------- |
-| CRN | logs | `masked`: all but the last four characters replaced by `*` | Mask CRN in Application Logs, accepted 2026-07-24 |
-| CRN, file name, title | downstream:FDM | `allowed` | FDM service owner agreement, recorded under Decision Records in Confluence (FLS1-132) |
+| Identifier            | Sink           | Form                                                       | Decision                                                                              |
+| --------------------- | -------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| CRN                   | logs           | `masked`: all but the last four characters replaced by `*` | Mask CRN in Application Logs, accepted 2026-07-24                                     |
+| CRN, file name, title | downstream:FDM | `allowed`                                                  | FDM service owner agreement, recorded under Decision Records in Confluence (FLS1-132) |
 
 The SFD services log the SBI in full by design. It is not treated as sensitive, so it needs no row.
 
@@ -63,18 +63,18 @@ Sources: [Logging](https://portal.cdp-int.defra.cloud/documentation/how-to/loggi
 
 Each check: id, code shape to look for, why it leaks, severity, and a non-compliant and compliant example using synthetic values.
 
-| Id | Code shape |
-|----|------------|
-| SD-01 | Logger call or thrown error whose message or fields interpolate a source value |
-| SD-02 | Validation or schema errors that echo the rejected value |
-| SD-03 | Whole request, response, payload or upstream body logged, attached to an error or returned to a caller |
+| Id    | Code shape                                                                                              |
+| ----- | ------------------------------------------------------------------------------------------------------- |
+| SD-01 | Logger call or thrown error whose message or fields interpolate a source value                          |
+| SD-02 | Validation or schema errors that echo the rejected value                                                |
+| SD-03 | Whole request, response, payload or upstream body logged, attached to an error or returned to a caller  |
 | SD-04 | Caught errors logged or returned whole, so message, cause, stack or response data carries source values |
-| SD-05 | Sensitive field in metrics labels, trace or span attributes, URLs or query strings |
-| SD-06 | Sensitive field in events, queue messages or outbound calls beyond what the profile allows |
-| SD-07 | Logging helpers or builders that accept sensitive fields, including unused ones |
-| SD-08 | Missing or incomplete redaction configuration for the logger |
-| SD-09 | No test that fails when a sensitive value reaches a log (canary test) |
-| SD-10 | No blocking lint rule against the code shapes above |
+| SD-05 | Sensitive field in metrics labels, trace or span attributes, URLs or query strings                      |
+| SD-06 | Sensitive field in events, queue messages or outbound calls beyond what the profile allows              |
+| SD-07 | Logging helpers or builders that accept sensitive fields, including unused ones                         |
+| SD-08 | Missing or incomplete redaction configuration for the logger                                            |
+| SD-09 | No test that fails when a sensitive value reaches a log (canary test)                                   |
+| SD-10 | No blocking lint rule against the code shapes above                                                     |
 
 ### Detection guidance
 
@@ -83,8 +83,8 @@ All examples use synthetic values and are illustrative only. Never copy a real v
 **SD-01 Interpolated source value (High).** Template literals, concatenation or merge objects that put a sensitive field into a log message, error message or structured field. Includes `request.payload.*`, `request.query.*`, `request.params.*`, decoded token claims and DB documents. Allowed if the profile permits it (SFD: masked CRN, last four digits only). Check that the masking is real, applied on every path, and handles non-string input.
 
 ```js
-logger.info(`Case created for CRN ${payload.crn}`)          // non-compliant
-logger.info(`Case created for CRN ending ${last4(crn)}`)    // compliant under SFD profile
+logger.info(`Case created for CRN ${payload.crn}`) // non-compliant
+logger.info(`Case created for CRN ending ${last4(crn)}`) // compliant under SFD profile
 ```
 
 **SD-02 Validation errors echo the value (High).** Schema validators (Joi, Zod, Ajv) put the rejected value in `detail.context.value`, `error.message` or `error.details`. Any code that logs, rethrows or returns these verbatim leaks the field. Also check hand-built messages that append `received:` or the value. Safe pattern: log field path and rule type only.
