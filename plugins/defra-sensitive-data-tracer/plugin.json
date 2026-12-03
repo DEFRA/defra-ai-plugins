@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/plugin.schema.json",
+  "name": "defra-sensitive-data-tracer",
+  "description": "Traces where personal data (such as CRN, SBI, names and file names) could leak from a Defra service through logs, error messages, upstream response bodies, metrics and events, and reports each path without ever quoting a value.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Gabor Koos",
+    "email": "gabor.koos@defra.gov.uk"
+  },
+  "license": "OGL-UK-3.0",
+  "homepage": "https://github.com/DEFRA/defra-ai-plugins/tree/main/plugins/defra-sensitive-data-tracer",
+  "repository": "https://github.com/DEFRA/defra-ai-plugins",
+  "category": "security",
+  "keywords": ["defra", "pii", "logging", "security", "audit", "privacy", "cdp"]
+}

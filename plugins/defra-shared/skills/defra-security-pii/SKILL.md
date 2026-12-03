@@ -31,6 +31,8 @@ Log structured fields by **identifier** (e.g. `userId`, `caseRef`), not by the u
 
 The companion hook `pii-scan` runs on every `Write` / `Edit` and warns when a PII pattern is detected in a changed file. It is async (warning only) so it does not block legitimate fixture data.
 
+For a full review of where personal data could leak from a service (logs, error messages, upstream response bodies), use the `defra-sensitive-data-tracer` plugin.
+
 ### Unsafe template patterns
 
 For Nunjucks (frontend), Razor (.NET), and Jinja2 (Python):
